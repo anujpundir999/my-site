@@ -18,14 +18,10 @@ db.sqlite3
 
 # Static files
 staticfiles/
-static/
 
 # Node.js dependencies
 node_modules/
 
-# Tailwind-related files
-*.css.map
-*.css
 
 # IDE-specific ignores
 .vscode/
