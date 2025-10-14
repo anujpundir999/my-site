@@ -7,29 +7,80 @@
 {% endblock %}
 {% block content %}
 
-<section id="Welcome" class="mb-8">
-    <div class="flex flex-col md:flex-row items-center gap-6 bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-8 rounded-lg shadow-lg">
-        <img src="{% static 'blog/images/coder.png' %}" alt="ANUJ is the author of the blog" class="w-24 h-24 rounded-md border-2 border-white/30">
-        <div>
-            <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Welcome to ANUJ's Blog</h1>
-            <p class="mt-2 text-slate-100 max-w-xl">Thoughts, tutorials and experiments about programming, dev-ops and life.</p>
+<!-- Hero Section -->
+<section class="relative mb-16">
+  <div class="absolute inset-0 bg-gradient-to-r from-primary-600/10 to-accent-500/10 rounded-3xl"></div>
+  <div class="relative bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+    <div class="absolute inset-0 bg-gradient-to-br from-primary-50 via-white to-accent-50"></div>
+    <div class="relative px-8 py-12 lg:px-16 lg:py-20">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="mb-8">
+          <img src="{% static 'blog/images/coder.jpg' %}" alt="ANUJ is the author of the blog" 
+               class="w-24 h-24 lg:w-32 lg:h-32 mx-auto rounded-3xl shadow-2xl border-4 border-white transform hover:scale-105 transition-transform duration-300">
         </div>
+        <h1 class="text-4xl lg:text-6xl font-bold bg-gradient-to-r from-primary-600 via-primary-700 to-accent-600 bg-clip-text text-transparent mb-6">
+          Welcome to My Digital Space
+        </h1>
+        <p class="text-xl lg:text-2xl text-slate-600 mb-8 max-w-3xl mx-auto leading-relaxed">
+          Thoughts, tutorials, and experiments about programming, technology, and the art of building things that matter.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="{% url 'posts-page' %}" class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-primary-600 to-accent-500 text-white font-semibold rounded-2xl hover:shadow-xl transform hover:scale-105 transition-all duration-200">
+            <span>Explore Posts</span>
+            <svg class="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </a>
+          <a href="{% url 'read-later-page' %}" class="inline-flex items-center px-8 py-4 bg-white text-slate-700 font-semibold rounded-2xl border-2 border-slate-200 hover:border-primary-300 hover:text-primary-600 transition-all duration-200">
+            <span>My Reading List</span>
+          </a>
+        </div>
+      </div>
     </div>
+  </div>
 </section>
 
-<section id="latest-posts">
-  <h2 class="text-2xl font-semibold mb-4">My latest Thoughts</h2>
-  <div class="grid gap-6 grid-cols-1 md:grid-cols-2">
+<!-- Latest Posts Section -->
+<section class="mb-16">
+  <div class="flex items-center justify-between mb-8">
+    <h2 class="text-3xl lg:text-4xl font-bold text-slate-900">Latest Thoughts</h2>
+    <a href="{% url 'posts-page' %}" class="text-primary-600 hover:text-primary-800 font-medium flex items-center group">
+      View all posts
+      <svg class="ml-1 w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+      </svg>
+    </a>
+  </div>
+  
+  <div class="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
     {% for post in posts %}
       {% include "blog/includes/post.html" %}
     {% endfor %}
   </div>
 </section>
 
-<section class="mt-12 flex flex-col items-center text-center">
-    <h2 class="text-3xl font-bold mb-3">What I do</h2>
-    <p class="max-w-2xl text-slate-700">I love programming and writing about interesting topics I encounter day to day.</p>
-    <p class="mt-3 text-sm text-slate-500">#Keep_<span class="text-indigo-600 font-semibold">smiling</span></p>
+<!-- About Section -->
+<section class="bg-gradient-to-br from-slate-50 to-primary-50 rounded-3xl p-8 lg:p-12 shadow-sm border border-slate-100">
+  <div class="max-w-4xl mx-auto text-center">
+    <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 mb-6">What I'm About</h2>
+    <div class="space-y-6 text-lg text-slate-700 leading-relaxed">
+      <p>
+        I'm passionate about building digital experiences and sharing knowledge through code. 
+        Every day brings new challenges and opportunities to learn something amazing.
+      </p>
+      <p>
+        From exploring the latest web technologies to diving deep into system architecture, 
+        I document my journey here with tutorials, insights, and the occasional debugging story.
+      </p>
+    </div>
+    <div class="mt-8 pt-8 border-t border-slate-200">
+      <p class="text-sm text-slate-500 font-mono">
+        #Keep_<span class="text-primary-600 font-semibold">learning</span> 
+        #Keep_<span class="text-accent-600 font-semibold">building</span> 
+        #Keep_<span class="text-emerald-600 font-semibold">smiling</span>
+      </p>
+    </div>
+  </div>
 </section>
 
 {% endblock %}
