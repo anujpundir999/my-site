@@ -1,0 +1,14 @@
+{%load static%}
+<li>
+    <article class="post scale-75 hover:scale-85">
+        <a href="{%url "post-details-page" post.slug %}">
+            <div class="img_container flex align-center justify-center">
+                <img src="{{post.image_name.url}}" alt={{post.title}}/>
+            </div>
+            <div class="post_content">
+                <h3>{{post.title}}</h3>
+                <p class="text-grey-500">"{{post.excerpt}}"</p>
+            </div>
+        </a>
+    </article>
+</li>

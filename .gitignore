@@ -1,0 +1,38 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+myvenv/
+venv/
+ENV/
+
+# Django-specific ignores
+db.sqlite3
+*.log
+
+# Static files
+staticfiles/
+static/
+
+# Node.js dependencies
+node_modules/
+
+# Tailwind-related files
+*.css.map
+*.css
+
+# IDE-specific ignores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS-specific ignores
+.DS_Store
+Thumbs.db
